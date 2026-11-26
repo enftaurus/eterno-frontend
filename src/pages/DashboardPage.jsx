@@ -9,6 +9,7 @@ import UnifiedHeatmap from '../components/UnifiedHeatmap';
 import PlatformCard from '../components/PlatformCard';
 import RecentActivityFeed from '../components/RecentActivityFeed';
 import DeveloperRadar from '../components/DeveloperRadar';
+import KPISummaryRow from '../components/KPISummaryRow';
 
 export default function DashboardPage({ user }) {
   const [dashboard, setDashboard] = useState(null);
@@ -133,6 +134,14 @@ export default function DashboardPage({ user }) {
       <section style={{ marginBottom: '28px' }}>
         <UnifiedHeatmap data={heatmap} />
       </section>
+
+      {/* ── KPI Summary Row ───────────────────────────────────────── */}
+      <KPISummaryRow
+        topicsCount={(leetcode?.topics || []).length}
+        languages={github?.languages || []}
+        reposCount={github?.profile?.public_repositories || 0}
+        starsCount={github?.profile?.total_stars || 0}
+      />
 
       {/* ── Platform Cards ───────────────────────────────────────── */}
       <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.1rem', marginBottom: '16px', color: 'var(--text-secondary)' }}>

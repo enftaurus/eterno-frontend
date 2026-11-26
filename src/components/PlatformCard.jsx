@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { RefreshCw, ExternalLink, AlertCircle, CheckCircle2, Clock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { RefreshCw, ExternalLink, AlertCircle, CheckCircle2, Clock, ArrowRight } from 'lucide-react';
 import { api } from '../services/api';
 
 /**
@@ -14,7 +15,8 @@ export default function PlatformCard({ platform, username, profile, lastSyncedAt
 
   const formatSyncTime = (ts) => {
     if (!ts) return 'Never';
-    const d = new Date(ts);
+    const hasTimezone = ts.endsWith('Z') || ts.includes('+') || (ts.includes('T') && ts.split('T')[1].includes('-'));
+    const d = new Date(hasTimezone ? ts : `${ts}Z`);
     const now = new Date();
     const diffMs = now - d;
     const diffM = Math.floor(diffMs / 60000);
@@ -161,6 +163,25 @@ export default function PlatformCard({ platform, username, profile, lastSyncedAt
 
       {syncError && (
         <div className="platform-card-error">{syncError}</div>
+      )}
+
+      {isLinked && (
+        <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid rgba(255,255,255,0.06)', textAlign: 'right' }}>
+          <Link
+            to={`/platform/${platform}`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              color: c.color,
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              textDecoration: 'none',
+            }}
+          >
+            Open Details <ArrowRight size={14} />
+          </Link>
+        </div>
       )}
     </div>
   );

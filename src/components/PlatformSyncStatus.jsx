@@ -17,7 +17,8 @@ const PLATFORM_CONFIG = {
 
 function formatSyncTime(ts) {
   if (!ts) return 'Never synced';
-  const d = new Date(ts);
+  const hasTimezone = ts.endsWith('Z') || ts.includes('+') || (ts.includes('T') && ts.split('T')[1].includes('-'));
+  const d = new Date(hasTimezone ? ts : `${ts}Z`);
   const diffMs = Date.now() - d.getTime();
   const diffM = Math.floor(diffMs / 60000);
   const diffH = Math.floor(diffM / 60);

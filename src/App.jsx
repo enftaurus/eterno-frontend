@@ -8,6 +8,9 @@ import LoginPage from './pages/LoginPage';
 import ProfilePage from './pages/ProfilePage';
 import DashboardPage from './pages/DashboardPage';
 import ContestsCalendarPage from './pages/ContestsCalendarPage';
+import GitHubDetailsPage from './pages/GitHubDetailsPage';
+import LeetCodeDetailsPage from './pages/LeetCodeDetailsPage';
+import CodeforcesDetailsPage from './pages/CodeforcesDetailsPage';
 import { api } from './services/api';
 
 export default function App() {
@@ -52,52 +55,65 @@ export default function App() {
   return (
     <Router>
       <Navbar user={user} onLogout={handleLogout} />
-      
+
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<LandingPage />} />
-          
+
           {/* Auth Routes - Redirect to dashboard if logged in */}
-          <Route 
-            path="/signup" 
-            element={user ? <Navigate to="/dashboard" replace /> : <SignupPage />} 
+          <Route
+            path="/signup"
+            element={user ? <Navigate to="/dashboard" replace /> : <SignupPage />}
           />
-          <Route 
-            path="/verify-otp" 
-            element={user ? <Navigate to="/dashboard" replace /> : <OtpVerifyPage />} 
+          <Route
+            path="/verify-otp"
+            element={user ? <Navigate to="/dashboard" replace /> : <OtpVerifyPage />}
           />
-          <Route 
-            path="/login" 
-            element={user ? <Navigate to="/dashboard" replace /> : <LoginPage onLogin={handleLogin} />} 
+          <Route
+            path="/login"
+            element={user ? <Navigate to="/dashboard" replace /> : <LoginPage onLogin={handleLogin} />}
           />
 
           {/* Protected Routes */}
-          <Route 
-            path="/profile" 
+          <Route
+            path="/profile"
             element={
               user ? (
                 <ProfilePage user={user} onUpdateUser={handleUpdateUser} />
               ) : (
                 <Navigate to="/login" replace />
               )
-            } 
+            }
           />
-          
-          <Route 
-            path="/calendar" 
-            element={<ContestsCalendarPage />} 
+
+          <Route
+            path="/calendar"
+            element={<ContestsCalendarPage />}
           />
-          
-          <Route 
-            path="/dashboard" 
+
+          <Route
+            path="/dashboard"
             element={
               user ? (
                 <DashboardPage user={user} />
               ) : (
                 <Navigate to="/login" replace />
               )
-            } 
+            }
+          />
+
+          <Route
+            path="/platform/github"
+            element={user ? <GitHubDetailsPage /> : <Navigate to="/login" replace />}
+          />
+          <Route
+            path="/platform/leetcode"
+            element={user ? <LeetCodeDetailsPage /> : <Navigate to="/login" replace />}
+          />
+          <Route
+            path="/platform/codeforces"
+            element={user ? <CodeforcesDetailsPage /> : <Navigate to="/login" replace />}
           />
 
           {/* Catch-all Fallback */}

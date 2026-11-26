@@ -27,7 +27,8 @@ export default function WelcomeBackModal({ data, onClose }) {
 
   const formatLastLogin = (ts) => {
     if (!ts) return 'First time!';
-    const d = new Date(ts);
+    const hasTimezone = ts.endsWith('Z') || ts.includes('+') || (ts.includes('T') && ts.split('T')[1].includes('-'));
+    const d = new Date(hasTimezone ? ts : `${ts}Z`);
     const now = new Date();
     const diffMs = now - d;
     const diffH = Math.floor(diffMs / 3600000);

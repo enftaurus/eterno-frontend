@@ -1,14 +1,15 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+const RAW_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+const API_BASE_URL = RAW_BASE_URL.replace(/\/$/, '');
 
 /**
  * Helper to make HTTP requests with credentials and handle response errors.
  */
 async function request(path, options = {}) {
   const url = `${API_BASE_URL}${path}`;
-  
+
   // Set credentials option to include cookie forwarding
   options.credentials = 'include';
-  
+
   if (options.body && typeof options.body === 'object') {
     options.body = JSON.stringify(options.body);
     options.headers = {

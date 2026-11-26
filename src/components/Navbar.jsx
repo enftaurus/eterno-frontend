@@ -23,27 +23,27 @@ export default function Navbar({ user, onLogout }) {
           <span className="auth-logo-dot"></span>
           Eterno
         </Link>
-        
+
         <div className="nav-links">
-          <NavLink 
-            to="/" 
+          <NavLink
+            to="/"
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
             end
           >
             Home
           </NavLink>
-          
-          <NavLink 
-            to="/dashboard" 
+
+          <NavLink
+            to="/dashboard"
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               <Trophy size={16} /> Dashboard
             </span>
           </NavLink>
-          
-          <NavLink 
-            to="/calendar" 
+
+          <NavLink
+            to="/calendar"
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
@@ -51,10 +51,10 @@ export default function Navbar({ user, onLogout }) {
             </span>
           </NavLink>
 
-          <a 
-            href="https://takeuforward.org/strivers-a2z-dsa-course-sheet-instructions/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="https://takeuforward.org/strivers-a2z-dsa-course-sheet-instructions/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="nav-link"
             style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
           >
@@ -63,16 +63,16 @@ export default function Navbar({ user, onLogout }) {
 
           {user ? (
             <>
-              <NavLink 
-                to="/profile" 
+              <NavLink
+                to="/profile"
                 className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   <User size={16} /> Profile ({user.full_name.split(' ')[0]})
                 </span>
               </NavLink>
-              <button 
-                onClick={handleLogout} 
+              <button
+                onClick={handleLogout}
                 className="btn btn-secondary"
                 style={{ padding: '6px 12px', fontSize: '0.85rem' }}
               >
